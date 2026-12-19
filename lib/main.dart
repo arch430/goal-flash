@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:video_player/.dart';
+import 'package:video_player/video_player.dart';
 
-void main() => runApp(const GoalFlashApp());video_player
+void main() => runApp(const GoalFlashApp());
 
 class GoalFlashApp extends StatefulWidget {
   const GoalFlashApp({super.key});
