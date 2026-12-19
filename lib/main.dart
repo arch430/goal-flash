@@ -1,4 +1,72 @@
 import 'package:flutter/material.dart';
+import 'package:video_player/.dart';
+
+void main() => runApp(const GoalFlashApp());video_player
+
+class GoalFlashApp extends StatefulWidget {
+  const GoalFlashApp({super.key});
+  @override
+  State<GoalFlashApp> createState() => _GoalFlashAppState();
+}
+
+class _GoalFlashAppState extends State<GoalFlashApp> {
+  bool english = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'GOAL FLASH',
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF20D68A),
+          brightness: Brightness.dark,
+        ),
+        scaffoldBackgroundColor: const Color(0xFF090F14),
+        useMaterial3: true,
+      ),
+      home: HomePage(
+        english: english,
+        onLanguageChanged: (value) => setState(() => english = value),
+      ),
+    );
+  }
+}
+
+class GoalClip {
+  final String league;
+  final String home;
+  final String away;
+  final String scorer;
+  final String minute;
+  final String score;
+  final String videoUrl;
+
+  const GoalClip({
+    required this.league,
+    required this.home,
+    required this.away,
+    required this.scorer,
+    required this.minute,
+    required this.score,
+    this.videoUrl = '',
+  });
+}
+
+class HomePage extends StatefulWidget {
+  final bool english;
+  final ValueChanged<bool> onLanguageChanged;
+  const HomePage({
+    super.key,
+    required this.english,
+    required this.onLanguageChanged,
+  });
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
 class _HomePageState extends State<HomePage> {
   String selectedLeague = 'All';
   final clips = const <GoalClip>[
